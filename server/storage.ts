@@ -1,38 +1,60 @@
-import { type User, type InsertUser } from "@shared/schema";
-import { randomUUID } from "crypto";
-
-// modify the interface with any CRUD methods
-// you might need
+import { db } from "./db";
+import { specialists, type Specialist, type InsertSpecialist } from "@shared/schema";
+import { eq, ilike, and } from "drizzle-orm";
 
 export interface IStorage {
-  getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  getSpecialists(filters?: {
+    search?: string;
+    industry?: string;
+    city?: string;
+    isRemote?: boolean;
+  }): Promise<Specialist[]>;
+  getSpecialist(id: number): Promise<Specialist | undefined>;
+  createSpecialist(specialist: InsertSpecialist): Promise<Specialist>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
+export class DatabaseStorage implements IStorage {
+  async getSpecialists(filters?: {
+    search?: string;
+    industry?: string;
+    city?: string;
+    isRemote?: boolean;
+  }): Promise<Specialist[]> {
+    let conditions = [];
+    
+    if (filters?.search) {
+      // Simple search across name and bio
+      conditions.push(ilike(specialists.name, `%${filters.search}%`));
+    }
+    
+    if (filters?.industry) {
+      conditions.push(ilike(specialists.industry, `%${filters.industry}%`));
+    }
+    
+    if (filters?.city) {
+      conditions.push(ilike(specialists.city, `%${filters.city}%`));
+    }
+    
+    if (filters?.isRemote) {
+      conditions.push(eq(specialists.isRemote, true));
+    }
 
-  constructor() {
-    this.users = new Map();
+    if (conditions.length === 0) {
+      return await db.select().from(specialists);
+    }
+    
+    return await db.select().from(specialists).where(and(...conditions));
   }
 
-  async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+  async getSpecialist(id: number): Promise<Specialist | undefined> {
+    const [specialist] = await db.select().from(specialists).where(eq(specialists.id, id));
+    return specialist;
   }
 
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
-  }
-
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+  async createSpecialist(insertSpecialist: InsertSpecialist): Promise<Specialist> {
+    const [specialist] = await db.insert(specialists).values(insertSpecialist).returning();
+    return specialist;
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();

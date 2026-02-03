@@ -1,18 +1,27 @@
-import { sql } from "drizzle-orm";
-import { pgTable, text, varchar } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, boolean } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const users = pgTable("users", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  username: text("username").notNull().unique(),
-  password: text("password").notNull(),
+export const specialists = pgTable("specialists", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  threadsUsername: text("threads_username").notNull(),
+  industry: text("industry").notNull(),
+  city: text("city").notNull(),
+  isRemote: boolean("is_remote").default(false).notNull(),
+  bio: text("bio").notNull(),
+  photoUrl: text("photo_url"),
 });
 
-export const insertUserSchema = createInsertSchema(users).pick({
-  username: true,
-  password: true,
+export const insertSpecialistSchema = createInsertSchema(specialists).pick({
+  name: true,
+  threadsUsername: true,
+  industry: true,
+  city: true,
+  isRemote: true,
+  bio: true,
+  photoUrl: true,
 });
 
-export type InsertUser = z.infer<typeof insertUserSchema>;
-export type User = typeof users.$inferSelect;
+export type Specialist = typeof specialists.$inferSelect;
+export type InsertSpecialist = z.infer<typeof insertSpecialistSchema>;

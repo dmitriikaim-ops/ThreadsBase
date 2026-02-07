@@ -6,9 +6,9 @@ export function BottomNav() {
   const [location] = useLocation();
 
   const navItems = [
-    { href: "/", icon: Home, label: "Home" },
-    { href: "/directory", icon: Search, label: "Directory" },
-    { href: "/join", icon: UserPlus, label: "Join" },
+    { href: "/", icon: Home, label: "Главная" },
+    { href: "/directory", icon: Search, label: "Поиск" },
+    { href: "/join", icon: UserPlus, label: "Добавить" },
   ];
 
   return (

@@ -17,14 +17,14 @@ import { Label } from "@/components/ui/label";
 
 // Common industries for dropdown
 const INDUSTRIES = [
-  "Marketing", "PR", "Design", "Development", "Product", 
-  "Content", "Strategy", "Finance", "Legal"
+  "Маркетинг", "PR", "Дизайн", "Разработка", "Продукт", 
+  "Контент", "Стратегия", "Финансы", "Юриспруденция"
 ];
 
 // Major cities for dropdown
 const CITIES = [
-  "London", "New York", "San Francisco", "Berlin", 
-  "Paris", "Dubai", "Singapore", "Remote"
+  "Москва", "Санкт-Петербург", "Ереван", "Тбилиси", 
+  "Берлин", "Дубай", "Лимассол", "Удаленка"
 ];
 
 export default function Directory() {
@@ -46,7 +46,7 @@ export default function Directory() {
       <div className="sticky top-0 z-40 bg-background/80 backdrop-blur-xl border-b border-white/5 px-6 py-4">
         <div className="max-w-md mx-auto">
           <div className="flex items-center justify-between mb-4">
-            <h1 className="text-2xl font-display font-bold text-white">Directory</h1>
+            <h1 className="text-2xl font-display font-bold text-white">Каталог</h1>
             <Button
               variant="ghost"
               size="icon"
@@ -60,7 +60,7 @@ export default function Directory() {
           <div className="relative mb-4">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground w-4 h-4" />
             <Input
-              placeholder="Search names, keywords..."
+              placeholder="Поиск по имени, навыкам..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="pl-10 h-12 bg-secondary/30 border-none rounded-xl text-white placeholder:text-muted-foreground/50 focus-visible:ring-1 focus-visible:ring-white/20"
@@ -76,20 +76,20 @@ export default function Directory() {
               <div className="grid grid-cols-2 gap-3">
                 <Select value={industry} onValueChange={setIndustry}>
                   <SelectTrigger className="bg-secondary/30 border-none rounded-xl h-11 text-sm">
-                    <SelectValue placeholder="Industry" />
+                    <SelectValue placeholder="Индустрия" />
                   </SelectTrigger>
                   <SelectContent className="bg-card border-white/10 text-white">
-                    <SelectItem value="all">All Industries</SelectItem>
+                    <SelectItem value="all">Все сферы</SelectItem>
                     {INDUSTRIES.map(i => <SelectItem key={i} value={i}>{i}</SelectItem>)}
                   </SelectContent>
                 </Select>
 
                 <Select value={city} onValueChange={setCity}>
                   <SelectTrigger className="bg-secondary/30 border-none rounded-xl h-11 text-sm">
-                    <SelectValue placeholder="City" />
+                    <SelectValue placeholder="Город" />
                   </SelectTrigger>
                   <SelectContent className="bg-card border-white/10 text-white">
-                    <SelectItem value="all">All Cities</SelectItem>
+                    <SelectItem value="all">Все города</SelectItem>
                     {CITIES.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}
                   </SelectContent>
                 </Select>
@@ -98,7 +98,7 @@ export default function Directory() {
               <div className="flex items-center justify-between px-1">
                 <div className="flex items-center gap-2">
                   <Globe size={16} className="text-muted-foreground" />
-                  <Label htmlFor="remote-mode" className="text-sm font-medium text-muted-foreground">Remote Only</Label>
+                  <Label htmlFor="remote-mode" className="text-sm font-medium text-muted-foreground">Только удаленка</Label>
                 </div>
                 <Switch 
                   id="remote-mode"
@@ -121,16 +121,16 @@ export default function Directory() {
           </div>
         ) : error ? (
           <div className="text-center py-12 text-muted-foreground">
-            <p>Failed to load directory. Please try again.</p>
+            <p>Ошибка загрузки каталога. Попробуйте позже.</p>
           </div>
         ) : specialists?.length === 0 ? (
           <div className="text-center py-20 px-6">
             <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/5 mb-6">
               <Search className="w-8 h-8 text-muted-foreground" />
             </div>
-            <h3 className="text-xl font-bold text-white mb-2">No specialists found</h3>
+            <h3 className="text-xl font-bold text-white mb-2">Ничего не найдено</h3>
             <p className="text-muted-foreground mb-6">
-              Try adjusting your filters or search terms.
+              Попробуйте изменить параметры фильтрации или поисковый запрос.
             </p>
             <Button 
               variant="outline" 
@@ -142,7 +142,7 @@ export default function Directory() {
               }}
               className="rounded-xl border-white/10 hover:bg-white/5"
             >
-              Clear Filters
+              Сбросить фильтры
             </Button>
           </div>
         ) : (

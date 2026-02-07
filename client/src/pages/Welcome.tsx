@@ -28,13 +28,13 @@ export default function Welcome() {
           </h1>
           
           <p className="text-lg text-muted-foreground mb-10 leading-relaxed">
-            The professional network for the Threads community. Find talent, connect with experts, and showcase your skills.
+            Профессиональная сеть для сообщества Threads. Находите таланты, общайтесь с экспертами и заявляйте о себе.
           </p>
 
           <div className="grid grid-cols-1 gap-4 mb-12">
             {[
-              { icon: Users, title: "Connect", desc: "Find specialists in your field" },
-              { icon: Zap, title: "Showcase", desc: "Build your professional card" },
+              { icon: Users, title: "Коннект", desc: "Находите специалистов в своей области" },
+              { icon: Zap, title: "Профиль", desc: "Создайте свою профессиональную карточку" },
             ].map((feature, i) => (
               <motion.div
                 key={i}
@@ -57,13 +57,13 @@ export default function Welcome() {
           <div className="flex flex-col gap-3">
             <Link href="/join">
               <Button className="w-full h-14 text-base font-bold rounded-2xl bg-white text-black hover:bg-gray-200 shadow-lg shadow-white/10 transition-all hover:scale-[1.02] active:scale-[0.98]">
-                Create Profile <ArrowRight className="ml-2 w-5 h-5" />
+                Создать профиль <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
             </Link>
             
             <Link href="/directory">
               <Button variant="ghost" className="w-full h-14 text-base font-medium rounded-2xl text-muted-foreground hover:text-white hover:bg-white/5 transition-all">
-                Browse Directory
+                Каталог специалистов
               </Button>
             </Link>
           </div>

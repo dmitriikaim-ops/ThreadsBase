@@ -26,7 +26,7 @@ export async function registerRoutes(
   app.get(api.specialists.get.path, async (req, res) => {
     const specialist = await storage.getSpecialist(Number(req.params.id));
     if (!specialist) {
-      return res.status(404).json({ message: 'Specialist not found' });
+      return res.status(404).json({ message: 'Специалист не найден' });
     }
     res.json(specialist);
   });
@@ -59,36 +59,34 @@ async function seedDatabase() {
   if (existing.length === 0) {
     console.log("Seeding database with initial specialists...");
     await storage.createSpecialist({
-      name: "Anna Petrova",
+      name: "Анна Петрова",
       threadsUsername: "anna.pr",
-      industry: "PR & Communications",
-      city: "Moscow",
+      industry: "PR и коммуникации",
+      city: "Москва",
       isRemote: true,
-      bio: "Senior PR Manager with 5 years of experience in Tech. Helping startups get featured in Tier-1 media.",
+      bio: "Старший PR-менеджер с 5-летним опытом в Tech. Помогаю стартапам попадать в Tier-1 СМИ.",
+      photoUrl: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop",
+      portfolioUrl: "https://behance.net/annapr",
     });
     await storage.createSpecialist({
-      name: "Alexey Ivanov",
+      name: "Алексей Иванов",
       threadsUsername: "alex_marketing",
-      industry: "Digital Marketing",
-      city: "Saint Petersburg",
+      industry: "Цифровой маркетинг",
+      city: "Санкт-Петербург",
       isRemote: true,
-      bio: "Growth Hacker and Performance Marketer. Expert in paid social and PPC.",
+      bio: "Growth Hacker и эксперт по перформанс-маркетингу. Специалист по платным каналам и PPC.",
+      photoUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop",
+      portfolioUrl: "https://alex-mktg.com",
     });
     await storage.createSpecialist({
-      name: "Maria Sidorova",
+      name: "Мария Сидорова",
       threadsUsername: "design_maria",
-      industry: "Product Design",
-      city: "Yerevan",
+      industry: "Продуктовый дизайн",
+      city: "Ереван",
       isRemote: true,
-      bio: "UX/UI Designer passionate about minimalistic interfaces and accessible web design.",
-    });
-    await storage.createSpecialist({
-      name: "Dmitry Volkov",
-      threadsUsername: "code_dmitry",
-      industry: "Software Engineering",
-      city: "Tbilisi",
-      isRemote: true,
-      bio: "Fullstack Developer (React/Node.js). Building scalable web applications.",
+      bio: "UX/UI дизайнер, влюбленный в минималистичные интерфейсы и доступный веб-дизайн.",
+      photoUrl: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop",
+      portfolioUrl: "https://dribbble.com/design_maria",
     });
   }
 }

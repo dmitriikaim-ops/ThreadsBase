@@ -37,11 +37,13 @@ type FormValues = {
   city: string;
   isRemote: boolean;
   bio: string;
+  photoUrl: string;
+  portfolioUrl: string;
 };
 
 const INDUSTRIES = [
-  "Marketing", "PR", "Design", "Development", "Product", 
-  "Content", "Strategy", "Finance", "Legal", "Other"
+  "Маркетинг", "PR", "Дизайн", "Разработка", "Продукт", 
+  "Контент", "Стратегия", "Финансы", "Юриспруденция", "Другое"
 ];
 
 export default function Join() {
@@ -58,6 +60,8 @@ export default function Join() {
       city: "",
       isRemote: false,
       bio: "",
+      photoUrl: "",
+      portfolioUrl: "",
     },
   });
 
@@ -73,15 +77,15 @@ export default function Join() {
     createProfile(formattedData, {
       onSuccess: () => {
         toast({
-          title: "Profile Created!",
-          description: "You've been added to the directory.",
+          title: "Профиль создан!",
+          description: "Вы добавлены в каталог специалистов.",
         });
         setLocation("/directory");
       },
       onError: (error) => {
         toast({
           variant: "destructive",
-          title: "Error",
+          title: "Ошибка",
           description: error.message,
         });
       },
@@ -100,7 +104,7 @@ export default function Join() {
           >
             <ArrowLeft size={20} />
           </Button>
-          <h1 className="text-xl font-display font-bold text-white">Create Profile</h1>
+          <h1 className="text-xl font-display font-bold text-white">Создать профиль</h1>
         </div>
       </div>
 
@@ -117,10 +121,10 @@ export default function Join() {
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-white">Full Name</FormLabel>
+                    <FormLabel className="text-white">Имя и фамилия</FormLabel>
                     <FormControl>
                       <Input 
-                        placeholder="John Doe" 
+                        placeholder="Иван Иванов" 
                         {...field} 
                         className="h-12 bg-secondary/30 border-transparent focus:border-white/20 rounded-xl"
                       />
@@ -135,7 +139,7 @@ export default function Join() {
                 name="threadsUsername"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-white">Threads Handle</FormLabel>
+                    <FormLabel className="text-white">Никнейм в Threads</FormLabel>
                     <FormControl>
                       <div className="relative">
                         <AtSign className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
@@ -147,7 +151,7 @@ export default function Join() {
                       </div>
                     </FormControl>
                     <FormDescription className="text-xs text-muted-foreground">
-                      This will link to your Threads profile
+                      Это создаст ссылку на ваш профиль в Threads
                     </FormDescription>
                     <FormMessage />
                   </FormItem>
@@ -160,11 +164,11 @@ export default function Join() {
                   name="industry"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-white">Industry</FormLabel>
+                      <FormLabel className="text-white">Сфера</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger className="h-12 bg-secondary/30 border-transparent focus:ring-white/20 rounded-xl">
-                            <SelectValue placeholder="Select" />
+                            <SelectValue placeholder="Выбрать" />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent className="bg-card border-white/10 text-white">
@@ -181,10 +185,10 @@ export default function Join() {
                   name="city"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-white">City</FormLabel>
+                      <FormLabel className="text-white">Город</FormLabel>
                       <FormControl>
                         <Input 
-                          placeholder="City" 
+                          placeholder="Москва" 
                           {...field} 
                           className="h-12 bg-secondary/30 border-transparent focus:border-white/20 rounded-xl"
                         />
@@ -201,9 +205,9 @@ export default function Join() {
                 render={({ field }) => (
                   <FormItem className="flex flex-row items-center justify-between rounded-xl border border-white/5 bg-secondary/20 p-4">
                     <div className="space-y-0.5">
-                      <FormLabel className="text-base text-white font-medium">Remote Work</FormLabel>
+                      <FormLabel className="text-base text-white font-medium">Удаленка</FormLabel>
                       <FormDescription className="text-xs text-muted-foreground">
-                        Are you open to remote opportunities?
+                        Рассматриваете удаленную работу?
                       </FormDescription>
                     </div>
                     <FormControl>
@@ -219,13 +223,49 @@ export default function Join() {
 
               <FormField
                 control={form.control}
+                name="photoUrl"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-white">Ссылка на фото</FormLabel>
+                    <FormControl>
+                      <Input 
+                        placeholder="https://example.com/photo.jpg" 
+                        {...field} 
+                        className="h-12 bg-secondary/30 border-transparent focus:border-white/20 rounded-xl"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="portfolioUrl"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-white">Ссылка на портфолио</FormLabel>
+                    <FormControl>
+                      <Input 
+                        placeholder="https://behance.net/..." 
+                        {...field} 
+                        className="h-12 bg-secondary/30 border-transparent focus:border-white/20 rounded-xl"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
                 name="bio"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-white">Bio</FormLabel>
+                    <FormLabel className="text-white">О себе</FormLabel>
                     <FormControl>
                       <Textarea 
-                        placeholder="Tell us about your expertise..." 
+                        placeholder="Расскажите о своем опыте и навыках..." 
                         className="min-h-[100px] bg-secondary/30 border-transparent focus:border-white/20 rounded-xl resize-none"
                         {...field} 
                       />
@@ -243,11 +283,11 @@ export default function Join() {
                 {isPending ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Creating...
+                    Создание...
                   </>
                 ) : (
                   <>
-                    Publish Profile
+                    Опубликовать анкету
                     <Send className="ml-2 h-4 w-4" />
                   </>
                 )}

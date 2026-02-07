@@ -11,6 +11,7 @@ export const specialists = pgTable("specialists", {
   isRemote: boolean("is_remote").default(false).notNull(),
   bio: text("bio").notNull(),
   photoUrl: text("photo_url"),
+  portfolioUrl: text("portfolio_url"),
 });
 
 export const insertSpecialistSchema = createInsertSchema(specialists).pick({
@@ -21,6 +22,7 @@ export const insertSpecialistSchema = createInsertSchema(specialists).pick({
   isRemote: true,
   bio: true,
   photoUrl: true,
+  portfolioUrl: true,
 });
 
 export type Specialist = typeof specialists.$inferSelect;
